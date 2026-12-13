@@ -639,86 +639,63 @@ export default function Home() {
             RIGHT PANEL: PDF PREVIEW
         ===================================== */}
 
+                {/* MIDDLE: PDF PREVIEW */}
                 <section className="panel invoice-preview-panel">
-
-                    {/* PREVIEW HEADING */}
-
-                    <h2>Live PDF Preview</h2>
-
-                    {/* ACTUAL PDF VIEWER */}
+                    <h2>Quotation Preview</h2>
 
                     <div className="pdf-wrap">
-                        <QuotationPDFViewer
-                            quotation={data}
-                        />
+                        <QuotationPDFViewer quotation={data} />
                     </div>
+                </section>
 
-                    {/* =====================================
-              PDF ACTIONS
-          ===================================== */}
-
-                    <div className="actions">
-
-                        <button
-                            type="button"
-                            onClick={download}
-                            disabled={generating || sending}
-                        >
-                            {generating
-                                ? "Generating..."
-                                : "Download PDF"}
-                        </button>
-
-                        <button
-                            type="button"
-                            className="secondary"
-                            onClick={print}
-                            disabled={generating || sending}
-                        >
-                            Print
-                        </button>
-
-                    </div>
-
-                    {/* =====================================
-              SEND QUOTATION
-          ===================================== */}
-
-                    <h2>Send by email</h2>
-
-                    <label>
-                        Recipient email
-
-                        <input
-                            type="email"
-                            value={recipient}
-                            onChange={(e) =>
-                                setRecipient(e.target.value)
-                            }
-                            placeholder="client@example.com"
-                        />
-                    </label>
+                {/* RIGHT: PDF ACTIONS */}
+                <aside className="panel pdf-actions-panel">
+                    <h2>PDF Actions</h2>
 
                     <button
                         type="button"
-                        onClick={send}
-                        disabled={sending || generating}
+                        onClick={download}
+                        disabled={generating || sending}
                     >
-                        {sending
-                            ? "Sending..."
-                            : "Send PDF by email"}
+                        {generating ? "Generating..." : "Download PDF"}
                     </button>
 
-                    {/* STATUS MESSAGE */}
-
-                    <p
-                        className="status"
-                        role="status"
+                    <button
+                        type="button"
+                        className="secondary"
+                        onClick={print}
+                        disabled={generating || sending}
                     >
+                        Print PDF
+                    </button>
+
+                    <div className="pdf-email-action">
+                        <h3>Send by email</h3>
+
+                        <label>
+                            Recipient email
+
+                            <input
+                                type="email"
+                                value={recipient}
+                                onChange={(e) => setRecipient(e.target.value)}
+                                placeholder="client@example.com"
+                            />
+                        </label>
+
+                        <button
+                            type="button"
+                            onClick={send}
+                            disabled={sending || generating}
+                        >
+                            {sending ? "Sending..." : "Send PDF"}
+                        </button>
+                    </div>
+
+                    <p className="status" role="status">
                         {status}
                     </p>
-
-                </section>
+                </aside>
 
             </div>
         </main>
