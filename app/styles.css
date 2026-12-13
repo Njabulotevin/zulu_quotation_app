@@ -1,0 +1,649 @@
+@import "tailwindcss";
+
+/* ==========================================
+   GLOBAL
+========================================== */
+
+:root {
+    --primary: #c6a056;
+    --primary-dark: #a47f3c;
+    --primary-light: #f4eddf;
+
+    --background: #f5f3ef;
+    --surface: #ffffff;
+
+    --text: #30291f;
+    --text-muted: #85745d;
+
+    --border: #e9e1d5;
+    --input-border: #ddd4c6;
+
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================
+   APPLICATION CONTAINER
+========================================== */
+
+.invoice-app {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100dvh;
+
+    padding: 16px 20px;
+    overflow: hidden;
+}
+
+/* ==========================================
+   APPLICATION HEADER
+========================================== */
+
+.invoice-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    flex-shrink: 0;
+
+    margin-bottom: 16px;
+}
+
+.invoice-header h1 {
+    margin: 0;
+
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.invoice-header p {
+    margin: 4px 0 0;
+
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 14px;
+
+    border-radius: 20px;
+
+    background: var(--primary);
+    color: white;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+/* ==========================================
+   MAIN TWO-COLUMN LAYOUT
+========================================== */
+
+.invoice-layout {
+    display: grid;
+
+    grid-template-columns:
+    minmax(300px, 400px)
+    minmax(0, 1fr);
+
+    gap: 16px;
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* ==========================================
+   SHARED PANEL STYLING
+========================================== */
+
+.invoice-app .panel {
+    min-width: 0;
+    min-height: 0;
+
+    padding: 20px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: 0 3px 18px rgb(85 74 48 / 5%);
+}
+
+.invoice-app .panel > h2,
+.invoice-app .section-title h2 {
+    margin: 0 0 16px;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #8e6b2d;
+}
+
+/* ==========================================
+   SETTINGS PANEL
+========================================== */
+
+.invoice-settings {
+    height: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
+}
+
+.invoice-settings::-webkit-scrollbar {
+    width: 6px;
+}
+
+.invoice-settings::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.invoice-settings::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   FORM LABELS
+========================================== */
+
+.invoice-settings label,
+.invoice-preview-panel > label {
+    display: block;
+
+    min-width: 0;
+
+    margin: 12px 0;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #6c5c46;
+}
+
+/* ==========================================
+   FORM INPUTS
+========================================== */
+
+.invoice-settings input,
+.invoice-preview-panel > label input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+
+    margin-top: 6px;
+    padding: 9px 11px;
+
+    border: 1px solid var(--input-border);
+    border-radius: 7px;
+
+    background: white;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+.invoice-settings input:focus,
+.invoice-preview-panel > label input:focus {
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgb(198 160 86 / 15%);
+}
+
+.invoice-settings input::placeholder,
+.invoice-preview-panel input::placeholder {
+    color: #a49a8c;
+}
+
+/* ==========================================
+   TWO-COLUMN FORM ROWS
+========================================== */
+
+.invoice-settings .two {
+    display: grid;
+
+    grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+    gap: 12px;
+}
+
+.invoice-settings .two > label {
+    min-width: 0;
+}
+
+/* ==========================================
+   SECTION HEADERS
+========================================== */
+
+.invoice-settings .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.invoice-settings .section-title h2 {
+    margin: 0;
+}
+
+/* ==========================================
+   QUOTATION ITEM CARDS
+========================================== */
+
+.invoice-settings .item {
+    padding: 14px;
+
+    margin-bottom: 12px;
+
+    background: #fcfbf8;
+
+    border: 1px solid #e8e0d3;
+    border-radius: 10px;
+}
+
+.invoice-settings .item .section-title {
+    margin: 0 0 12px;
+}
+
+.invoice-settings .item strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.invoice-settings .item-total {
+    margin-top: 12px;
+
+    text-align: right;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #87682f;
+}
+
+/* ==========================================
+   QUOTATION TOTAL
+========================================== */
+
+.invoice-settings .grand-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: 20px;
+    padding-top: 16px;
+
+    border-top: 2px solid var(--primary);
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.invoice-settings .grand-total strong:last-child {
+    color: #8e6b2d;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.invoice-app button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 38px;
+    padding: 9px 14px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: var(--primary-dark);
+    color: white;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+            background-color 0.2s ease,
+            opacity 0.2s ease;
+}
+
+.invoice-app button:hover:not(:disabled) {
+    background: #8e6b2d;
+}
+
+.invoice-app button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.invoice-app button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Secondary button */
+
+.invoice-app button.secondary {
+    background: var(--primary-light);
+    color: #795d2e;
+}
+
+.invoice-app button.secondary:hover:not(:disabled) {
+    background: #eadcbd;
+}
+
+/* Remove item button */
+
+.invoice-app button.text-button {
+    min-height: auto;
+
+    padding: 4px 6px;
+
+    background: transparent;
+    color: #b44337;
+
+    font-size: 12px;
+}
+
+.invoice-app button.text-button:hover {
+    background: #fff0ee;
+    color: #992f25;
+}
+
+/* ==========================================
+   PREVIEW PANEL
+========================================== */
+
+.invoice-preview-panel {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+
+    position: static;
+}
+
+.invoice-preview-panel > h2 {
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   A4 PREVIEW CONTAINER
+========================================== */
+
+.invoice-preview-panel .pdf-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 12px;
+
+    overflow: hidden;
+
+    background: #e8e8e8;
+
+    border-radius: 8px;
+}
+
+/* The A4Preview component controls scaling.
+   Do not force dimensions on QuotationPreview here. */
+
+/* ==========================================
+   PDF ACTION BUTTONS
+========================================== */
+
+.invoice-preview-panel .actions {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+
+    margin: 12px 0 16px;
+}
+
+.invoice-preview-panel .actions button {
+    flex: 1;
+}
+
+/* ==========================================
+   EMAIL SECTION
+========================================== */
+
+.invoice-preview-panel > label {
+    flex-shrink: 0;
+    margin: 0 0 12px;
+}
+
+.invoice-preview-panel > button {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.invoice-preview-panel > .status {
+    flex-shrink: 0;
+
+    min-height: 16px;
+
+    margin: 8px 0 0;
+
+    font-size: 12px;
+    color: #80622e;
+}
+
+/* ==========================================
+   RESPONSIVE: SMALL DESKTOP / TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+    .invoice-app {
+        padding: 12px;
+    }
+
+    .invoice-layout {
+        grid-template-columns:
+      minmax(280px, 36%)
+      minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    .invoice-app .panel {
+        padding: 14px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE: MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .invoice-app {
+        height: 100dvh;
+        padding: 10px;
+    }
+
+    .invoice-header {
+        margin-bottom: 10px;
+    }
+
+    .invoice-header h1 {
+        font-size: 18px;
+    }
+
+    .invoice-header p {
+        font-size: 11px;
+    }
+
+    .badge {
+        padding: 6px 10px;
+        font-size: 10px;
+    }
+
+    .invoice-layout {
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .invoice-settings {
+        flex: 0 0 40%;
+        height: auto;
+        min-height: 0;
+    }
+
+    .invoice-preview-panel {
+        flex: 1 1 60%;
+        height: auto;
+        min-height: 0;
+    }
+
+    .invoice-app .panel {
+        padding: 12px;
+    }
+
+    .invoice-preview-panel .pdf-wrap {
+        padding: 6px;
+    }
+
+    .invoice-preview-panel .actions {
+        margin: 8px 0;
+    }
+
+    .invoice-app button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   SHORT SCREENS
+========================================== */
+
+@media (max-height: 700px) {
+    .invoice-app {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .invoice-header {
+        margin-bottom: 10px;
+    }
+
+    .invoice-preview-panel > h2 {
+        margin-bottom: 8px;
+    }
+
+    .invoice-preview-panel .actions {
+        margin: 8px 0;
+    }
+}
+
+.invoice-preview-panel .pdf-wrap {
+    display: block;
+
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+
+    width: 100%;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: #e8e8e8;
+    border-radius: 8px;
+}
+
+.invoice-preview-panel .pdf-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
