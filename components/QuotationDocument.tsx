@@ -75,6 +75,40 @@ const styles = StyleSheet.create({
         paddingHorizontal: 40,
         paddingBottom: 195,
     },
+    ribbonContainer: {
+        position: "absolute",
+        top: 0,
+        right: 0,
+        width: 120,
+        height: 100,
+        overflow: "hidden",
+    },
+
+    ribbon: {
+        position: "absolute",
+        top: 18,
+        right: -38,
+        width: 170,
+        height: 32,
+        transform: "rotate(35deg)",
+        alignItems: "center",
+        justifyContent: "center",
+    },
+
+    ribbonPaid: {
+        backgroundColor: "#2ECC91",
+    },
+
+    ribbonUnpaid: {
+        backgroundColor: "#FF3333",
+    },
+
+    ribbonText: {
+        fontFamily: "Helvetica-Bold",
+        fontSize: 13,
+        color: "#000000",
+        textAlign: "center",
+    },
 
     // ----------------------------------------
     // TOP BAR
@@ -457,6 +491,20 @@ const formatDate = (date: string): string => {
 export default function QuotationDocument({
                                               quotation,
                                           }: QuotationDocumentProps) {
+    const isInvoice = quotation.type === "invoice";
+
+    const documentTitle = isInvoice
+        ? "Invoice"
+        : "Quote";
+
+    const numberLabel = isInvoice
+        ? "INVOICE NO #:"
+        : "QUOTE NO #:";
+
+    const dateLabel = isInvoice
+        ? "INVOICE DATE:"
+        : "QUOTE DATE:";
+
     // ----------------------------------------
     // CALCULATIONS
     // ----------------------------------------
@@ -476,10 +524,10 @@ export default function QuotationDocument({
 
     return (
         <Document
-            title={`Quotation ${quotation.number}`}
+            title={`${documentTitle} ${quotation.number}`}
             author="Given Zulu Photography"
-            subject="Photography Quotation"
-            creator="Given Zulu Photography Quotation Generator"
+            subject={`${documentTitle} document`}
+            creator="Given Zulu Photography"
         >
             <Page
                 size="A4"
@@ -494,6 +542,24 @@ export default function QuotationDocument({
                     style={styles.topBar}
                     fixed
                 />
+                {isInvoice && (
+                    <View style={styles.ribbonContainer} fixed>
+                        <View
+                            style={[
+                                styles.ribbon,
+                                quotation.paymentStatus === "paid"
+                                    ? styles.ribbonPaid
+                                    : styles.ribbonUnpaid,
+                            ]}
+                        >
+                            <Text style={styles.ribbonText}>
+                                {quotation.paymentStatus === "paid"
+                                    ? "PAID"
+                                    : "UNPAID"}
+                            </Text>
+                        </View>
+                    </View>
+                )}
 
                 {/* =====================================
             WATERMARK
@@ -525,7 +591,7 @@ export default function QuotationDocument({
                     <View style={styles.headerRight}>
 
                         <Text style={styles.quoteTitle}>
-                            Quote
+                            {documentTitle}
                         </Text>
 
                         <View style={styles.quoteDetails}>
@@ -534,7 +600,7 @@ export default function QuotationDocument({
 
                             <View style={styles.detailRow}>
                                 <Text style={styles.detailLabel}>
-                                    QUOTE NO #:
+                                    {numberLabel}
                                 </Text>
 
                                 <Text style={styles.detailValue}>
@@ -546,7 +612,7 @@ export default function QuotationDocument({
 
                             <View style={styles.detailRow}>
                                 <Text style={styles.detailLabel}>
-                                    QUOTE DATE:
+                                    {dateLabel}
                                 </Text>
 
                                 <Text style={styles.detailValue}>
@@ -765,36 +831,48 @@ export default function QuotationDocument({
 
                     <View style={styles.paymentTerms}>
                         <Text style={styles.bottomHeading}>
-                            PAYMENT TERMS
+                            {isInvoice
+                                ? "PAYMENT INFORMATION"
+                                : "PAYMENT TERMS"}
                         </Text>
 
-                        <Text style={styles.bottomText}>
-                            A 50% NON REFUNDABLE deposit is required
-                            to confirm any booking of Given Zulu
-                            Photography.
-                        </Text>
+                        {isInvoice ? (
+                            quotation.paymentStatus === "paid" ? (
+                                <Text style={styles.bottomText}>
+                                    Payment received. Thank you for your business.
+                                </Text>
+                            ) : (
+                                <>
+                                    <Text style={styles.bottomText}>
+                                        Payment is due on {formatDate(quotation.dueDate)}.
+                                    </Text>
 
-                        <Text style={styles.bottomText}>
-                            Bookings are made on a strictly
-                            first-come-first-served basis.
-                            Dates will ONLY be secured upon
-                            receipt of the deposit.
-                        </Text>
+                                    <Text style={styles.bottomText}>
+                                        Please use invoice number {quotation.number}
+                                        as your payment reference.
+                                    </Text>
+                                </>
+                            )
+                        ) : (
+                            <>
+                                <Text style={styles.bottomText}>
+                                    A 50% NON REFUNDABLE deposit is required
+                                    to confirm any booking of Given Zulu Photography.
+                                </Text>
 
-                        <Text style={styles.bottomText}>
-                            The deposit will be at the
-                            Photographer&apos;s discretion at
-                            the time of contract signing and
-                            is usually necessary for events
-                            scheduled some time out.
-                        </Text>
+                                <Text style={styles.bottomText}>
+                                    Bookings are made on a strictly
+                                    first-come-first-served basis.
+                                    Dates will ONLY be secured upon receipt
+                                    of the deposit.
+                                </Text>
 
-                        <Text style={styles.bottomText}>
-                            Your packages will be delivered
-                            within 8 weeks after the shoot.
-                            For any questions, don&apos;t
-                            hesitate to contact us.
-                        </Text>
+                                <Text style={styles.bottomText}>
+                                    Your packages will be delivered within
+                                    8 weeks after the shoot.
+                                </Text>
+                            </>
+                        )}
                     </View>
 
                     {/* BANKING DETAILS */}
@@ -830,7 +908,7 @@ export default function QuotationDocument({
                 <Text
                     style={styles.pageNumber}
                     fixed
-                    render={({ pageNumber, totalPages }) =>
+                    render={({pageNumber, totalPages}) =>
                         `Page ${pageNumber} of ${totalPages}`
                     }
                 />
@@ -855,7 +933,7 @@ export default function QuotationDocument({
                             info@givenzuluphotography.com
                         </Text>
 
-                        <Text style={[styles.footerLabel, { marginTop: 5 }]}>
+                        <Text style={[styles.footerLabel, {marginTop: 5}]}>
                             Call or WhatsApp
                         </Text>
 

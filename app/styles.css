@@ -775,3 +775,68 @@ body {
         grid-area: actions;
     }
 }
+
+/* DOCUMENT TYPE */
+
+.document-type-section {
+    margin-bottom: 24px;
+}
+
+.document-type-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    background: #f4eddf;
+    border-radius: 10px;
+}
+
+.invoice-app .document-type-switch button {
+    width: 100%;
+    min-height: 40px;
+    background: transparent;
+    color: #795d2e;
+    border-radius: 7px;
+}
+
+.invoice-app .document-type-switch button.active {
+    background: #c6a056;
+    color: white;
+}
+
+.invoice-app .document-type-switch button:hover:not(.active) {
+    background: #eadcbd;
+}
+
+/* PAYMENT STATUS */
+
+.payment-status-section {
+    margin-bottom: 20px;
+}
+
+.payment-status-section label {
+    display: block;
+    margin: 12px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6c5c46;
+}
+
+.payment-status-section select {
+    display: block;
+    width: 100%;
+    height: 42px;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid #ddd4c6;
+    border-radius: 7px;
+    background: white;
+    color: #30291f;
+    font-size: 13px;
+}
+
+.payment-status-section select:focus {
+    outline: none;
+    border-color: #c6a056;
+    box-shadow: 0 0 0 3px rgb(198 160 86 / 15%);
+}

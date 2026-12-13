@@ -37,10 +37,11 @@ const QuotationPDFViewer = dynamic(
 // ========================================
 
 const initial: Quotation = {
+    type: "quotation",
+    paymentStatus: "unpaid",
+
     number: "GZ-001",
-
     date: new Date().toISOString().slice(0, 10),
-
     dueDate: new Date().toISOString().slice(0, 10),
 
     clientName: "",
@@ -202,7 +203,7 @@ export default function Home() {
 
             link.href = url;
 
-            link.download = `quotation-${data.number || "draft"}.pdf`;
+            link.download = `${data.type}-${data.number || "draft"}.pdf`;
 
             document.body.appendChild(link);
 
@@ -301,7 +302,8 @@ export default function Home() {
 
                 body: JSON.stringify({
                     recipient,
-                    quotationNumber: data.number,
+                    documentType: data.type,
+                    documentNumber: data.number,
                     pdf: bytes,
                 }),
             });
@@ -376,13 +378,79 @@ export default function Home() {
 
                 <section className="panel invoice-settings">
 
+                    <div className="document-type-section">
+                        <h2>Document type</h2>
+
+                        <div className="document-type-switch">
+                            <button
+                                type="button"
+                                className={data.type === "quotation" ? "active" : ""}
+                                onClick={() =>
+                                    setData((prev) => ({
+                                        ...prev,
+                                        type: "quotation",
+                                    }))
+                                }
+                            >
+                                Quotation
+                            </button>
+
+                            <button
+                                type="button"
+                                className={data.type === "invoice" ? "active" : ""}
+                                onClick={() =>
+                                    setData((prev) => ({
+                                        ...prev,
+                                        type: "invoice",
+                                    }))
+                                }
+                            >
+                                Invoice
+                            </button>
+                        </div>
+                    </div>
+
+                    {data.type === "invoice" && (
+                        <div className="payment-status-section">
+                            <h2>Payment status</h2>
+
+                            <label>
+                                Status
+
+                                <select
+                                    value={data.paymentStatus}
+                                    onChange={(e) =>
+                                        setData((prev) => ({
+                                            ...prev,
+                                            paymentStatus:
+                                                e.target.value === "paid"
+                                                    ? "paid"
+                                                    : "unpaid",
+                                        }))
+                                    }
+                                >
+                                    <option value="unpaid">Unpaid</option>
+                                    <option value="paid">Paid</option>
+                                </select>
+                            </label>
+                        </div>
+                    )}
+
+
+
                     {/* QUOTATION DETAILS */}
 
-                    <h2>Quotation details</h2>
+                    <h2>
+                        {data.type === "invoice"
+                            ? "Invoice details"
+                            : "Quotation details"}
+                    </h2>
 
                     <div className="two">
                         <label>
-                            Quote number
+                            {data.type === "invoice"
+                                ? "Invoice number"
+                                : "Quote number"}
 
                             <input
                                 value={data.number}
@@ -394,7 +462,9 @@ export default function Home() {
                         </label>
 
                         <label>
-                            Quote date
+                            {data.type === "invoice"
+                                ? "Invoice date"
+                                : "Quote date"}
 
                             <input
                                 type="date"
@@ -641,7 +711,11 @@ export default function Home() {
 
                 {/* MIDDLE: PDF PREVIEW */}
                 <section className="panel invoice-preview-panel">
-                    <h2>Quotation Preview</h2>
+                    <h2>
+                        {data.type === "invoice"
+                            ? "Invoice Preview"
+                            : "Quotation Preview"}
+                    </h2>
 
                     <div className="pdf-wrap">
                         <QuotationPDFViewer quotation={data} />

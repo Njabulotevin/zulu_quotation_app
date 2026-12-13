@@ -1,3 +1,7 @@
+export type DocumentType = "quotation" | "invoice";
+
+export type PaymentStatus = "paid" | "unpaid";
+
 export interface Item {
   id: string;
   description: string;
@@ -6,6 +10,9 @@ export interface Item {
 }
 
 export interface Quotation {
+  type: DocumentType;
+  paymentStatus: PaymentStatus;
+
   number: string;
   date: string;
   dueDate: string;
@@ -22,6 +29,7 @@ export const money = (amount: number): string => {
   return new Intl.NumberFormat("en-ZA", {
     style: "currency",
     currency: "ZAR",
+    minimumFractionDigits: 2,
   }).format(amount);
 };
 
@@ -52,8 +60,10 @@ export const calculateTotal = (
 ): number => {
   const subtotal = calculateSubtotal(quotation.items);
 
-  return subtotal - calculateDiscount(
+  const discount = calculateDiscount(
       subtotal,
       quotation.discountPercentage
   );
+
+  return subtotal - discount;
 };
