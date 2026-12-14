@@ -65,6 +65,43 @@ const COLORS = {
 // ========================================
 
 const styles = StyleSheet.create({
+    addressRow: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "flex-start",
+        marginBottom: 28,
+        gap: 24,
+    },
+
+    clientSection: {
+        width: "50%",
+    },
+
+    businessAddressSection: {
+        width: "45%",
+        alignItems: "flex-end",
+    },
+
+    businessAddress: {
+        width: "100%",
+        fontSize: 9,
+        lineHeight: 1.5,
+        color: COLORS.muted,
+        textAlign: "right",
+    },
+    businessInfo: {
+        width: "42%",
+        alignItems: "flex-start",
+    },
+
+    clientAddress: {
+        fontSize: 9,
+        lineHeight: 1.5,
+        color: COLORS.muted,
+        marginTop: 6,
+        maxWidth: 260,
+    },
+
     page: {
         backgroundColor: COLORS.background,
         fontFamily: "Helvetica",
@@ -205,12 +242,7 @@ const styles = StyleSheet.create({
     },
 
     // ----------------------------------------
-    // CLIENT DETAILS
-    // ----------------------------------------
-
-    clientSection: {
-        marginBottom: 28,
-    },
+    // CLIENT DETAILS// ----------------------------------------
 
     sectionHeading: {
         fontFamily: "Helvetica-Bold",
@@ -575,19 +607,21 @@ export default function QuotationDocument({
             HEADER
         ===================================== */}
 
-                <View
-                    style={styles.header}
-                    wrap={false}
-                >
-                    {/* LOGO */}
+                {/* =====================================
+    HEADER
+===================================== */}
 
-                    <Image
-                        src={ASSETS.logo}
-                        style={styles.logo}
-                    />
+                <View style={styles.header} wrap={false}>
 
-                    {/* RIGHT HEADER */}
+                    {/* LEFT: BUSINESS LOGO AND ADDRESS */}
+                    <View style={styles.businessInfo}>
+                        <Image
+                            src={ASSETS.logo}
+                            style={styles.logo}
+                        />
+                    </View>
 
+                    {/* RIGHT: DOCUMENT DETAILS */}
                     <View style={styles.headerRight}>
 
                         <Text style={styles.quoteTitle}>
@@ -596,8 +630,7 @@ export default function QuotationDocument({
 
                         <View style={styles.quoteDetails}>
 
-                            {/* QUOTE NUMBER */}
-
+                            {/* DOCUMENT NUMBER */}
                             <View style={styles.detailRow}>
                                 <Text style={styles.detailLabel}>
                                     {numberLabel}
@@ -608,8 +641,7 @@ export default function QuotationDocument({
                                 </Text>
                             </View>
 
-                            {/* QUOTE DATE */}
-
+                            {/* DOCUMENT DATE */}
                             <View style={styles.detailRow}>
                                 <Text style={styles.detailLabel}>
                                     {dateLabel}
@@ -621,7 +653,6 @@ export default function QuotationDocument({
                             </View>
 
                             {/* DUE DATE */}
-
                             <View style={styles.detailRow}>
                                 <Text style={styles.detailLabel}>
                                     DUE DATE:
@@ -633,36 +664,63 @@ export default function QuotationDocument({
                             </View>
 
                         </View>
+
                     </View>
+
                 </View>
 
                 {/* =====================================
-            CLIENT DETAILS
-        ===================================== */}
+    CLIENT AND BUSINESS DETAILS
+===================================== */}
 
-                <View
-                    style={styles.clientSection}
-                    wrap={false}
-                >
-                    <Text style={styles.sectionHeading}>
-                        BILLED TO
-                    </Text>
+                <View style={styles.addressRow} wrap={false}>
 
-                    <Text style={styles.clientName}>
-                        {quotation.clientName || "Client Name"}
-                    </Text>
+                    {/* LEFT: CLIENT DETAILS */}
+                    <View style={styles.clientSection}>
 
-                    {quotation.clientEmail && (
-                        <Text style={styles.clientDetail}>
-                            {quotation.clientEmail}
+                        <Text style={styles.sectionHeading}>
+                            BILLED TO
                         </Text>
+
+                        <Text style={styles.clientName}>
+                            {quotation.clientName || "Client Name"}
+                        </Text>
+
+                        {quotation.clientEmail?.trim() && (
+                            <Text style={styles.clientDetail}>
+                                {quotation.clientEmail.trim()}
+                            </Text>
+                        )}
+
+                        {quotation.clientPhone?.trim() && (
+                            <Text style={styles.clientDetail}>
+                                {quotation.clientPhone.trim()}
+                            </Text>
+                        )}
+
+                        {quotation.clientAddress?.trim() && (
+                            <Text style={styles.clientAddress}>
+                                {quotation.clientAddress.trim()}
+                            </Text>
+                        )}
+
+                    </View>
+
+                    {/* RIGHT: BUSINESS ADDRESS */}
+                    {quotation.businessAddress?.trim() && (
+                        <View style={styles.businessAddressSection}>
+
+                            <Text style={styles.sectionHeading}>
+                                BUSINESS ADDRESS
+                            </Text>
+
+                            <Text style={styles.businessAddress}>
+                                {quotation.businessAddress.trim()}
+                            </Text>
+
+                        </View>
                     )}
 
-                    {quotation.clientPhone && (
-                        <Text style={styles.clientDetail}>
-                            {quotation.clientPhone}
-                        </Text>
-                    )}
                 </View>
 
                 {/* =====================================

@@ -17,9 +17,12 @@ export interface Quotation {
   date: string;
   dueDate: string;
 
+  businessAddress?: string;
+
   clientName: string;
   clientEmail: string;
   clientPhone: string;
+  clientAddress?: string;
 
   items: Item[];
   discountPercentage: number;

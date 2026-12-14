@@ -44,9 +44,12 @@ const initial: Quotation = {
     date: new Date().toISOString().slice(0, 10),
     dueDate: new Date().toISOString().slice(0, 10),
 
+    businessAddress: "",
+
     clientName: "",
     clientEmail: "",
     clientPhone: "",
+    clientAddress: "",
 
     discountPercentage: 0,
 
@@ -59,7 +62,6 @@ const initial: Quotation = {
         },
     ],
 };
-
 // ========================================
 // MAIN COMPONENT
 // ========================================
@@ -89,9 +91,11 @@ export default function Home() {
             | "number"
             | "date"
             | "dueDate"
+            | "businessAddress"
             | "clientName"
             | "clientEmail"
             | "clientPhone"
+            | "clientAddress"
         >,
         value: string
     ) => {
@@ -490,6 +494,22 @@ export default function Home() {
                         />
                     </label>
 
+                    <h2>Business details</h2>
+
+                    <label>
+                        Business address (optional)
+
+                        <textarea
+                            value={data.businessAddress || ""}
+                            onChange={(e) =>
+                                update("businessAddress", e.target.value)
+                            }
+                            placeholder="Street address, suburb, city, postal code"
+                            rows={3}
+                            className="address-input"
+                        />
+                    </label>
+
                     {/* =====================================
               CLIENT DETAILS
           ===================================== */}
@@ -530,6 +550,20 @@ export default function Home() {
                                 update("clientPhone", e.target.value)
                             }
                             placeholder="+27 ..."
+                        />
+                    </label>
+
+                    <label>
+                        Client address (optional)
+
+                        <textarea
+                            value={data.clientAddress || ""}
+                            onChange={(e) =>
+                                update("clientAddress", e.target.value)
+                            }
+                            placeholder="Street address, suburb, city, postal code"
+                            rows={3}
+                            className="address-input"
                         />
                     </label>
 
